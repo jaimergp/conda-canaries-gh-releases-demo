@@ -19,6 +19,6 @@ jobs:
         with:
           package-name: ${{ github.event.repository.name }}
           subdir: 'noarch'
-          github-releases-repository: ${{ github.event.repository }}
+          github-releases-repository: ${{ github.event.repository.full_name }}
           github-releases-channel-name: canaries
           github-releases-token: ${{ secrets.GITHUB_TOKEN }}
