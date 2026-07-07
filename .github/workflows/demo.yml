@@ -1,0 +1,24 @@
+name: Canary builds
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5 # v4.0.1
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+
+      - name: Create and upload canary build
+        uses: conda/actions/canary-release@canaries-on-gh-releases
+        env:
+          _CONDA_BUILD_ISOLATED_ACTIVATION: 1
+        with:
+          package-name: ${{ github.event.repository.name }}
+          subdir: 'noarch'
+          github-releases-repository: ${{ github.event.repository }}
+          github-releases-channel-name: canaries
+          github-releases-token: ${{ secrets.GITHUB_TOKEN }}

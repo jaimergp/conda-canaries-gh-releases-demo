@@ -1,0 +1,7 @@
+package:
+  name: conda-canaries-gh-releases-demo
+  version: 0.1.0
+
+build:
+  noarch: generic
+  number: 0
